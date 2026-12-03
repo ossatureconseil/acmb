@@ -838,7 +838,7 @@ const wallEl=main.querySelector('#wall');
 if(wallEl&&hasGL()){const bx=wallEl.querySelector('.w3');bx.hidden=false;wsvg.style.display='none';
 const back=()=>{bx.hidden=true;wsvg.style.display='';svgBuild()};
 loadThree().then(()=>{if(!document.body.contains(bx))return;const a=wall3d(wallEl);if(!a)return back();window.__w3=a;
-if(G&&window.ScrollTrigger&&!RM){const pin=innerWidth>860&&wallEl.offsetHeight<innerHeight-90;ScrollTrigger.create(pin?{id:'w3',trigger:wallEl,start:()=>'top '+Math.max(80,(innerHeight-wallEl.offsetHeight)/2+36)+'px',end:'+=75%',pin:true,onUpdate:e=>a.setP(e.progress)}:{id:'w3',trigger:bx,start:'top 70%',end:'bottom 35%',onUpdate:e=>a.setP(e.progress)});ScrollTrigger.refresh()}else a.setP(1)}).catch(back)}
+if(G&&window.ScrollTrigger&&!RM){const pin=innerWidth>860&&wallEl.offsetHeight<innerHeight-70;ScrollTrigger.create(pin?{id:'w3',trigger:wallEl,start:()=>'top '+Math.max(80,(innerHeight-wallEl.offsetHeight)/2+36)+'px',end:'+=75%',pin:true,onUpdate:e=>a.setP(e.progress)}:{id:'w3',trigger:bx,start:'top 70%',end:'bottom 35%',onUpdate:e=>a.setP(e.progress)});ScrollTrigger.refresh()}else a.setP(1)}).catch(back)}
 else svgBuild();
 const tp=[...main.querySelectorAll('.tprev img')];main.querySelectorAll('.trades a').forEach(a=>{const f=()=>tp.forEach((m,j)=>m.classList.toggle('on',j==a.dataset.i));a.addEventListener('mouseenter',f);a.addEventListener('focus',f)});
 const steps=[...main.querySelectorAll('.step')],imgs=[...main.querySelectorAll('.frame img')],cap=main.querySelector('#stcap'),bar=main.querySelector('.rail i');
